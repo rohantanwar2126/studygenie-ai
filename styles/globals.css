@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply min-h-screen font-body text-slate-800 bg-aqua-50/40 antialiased transition-colors duration-200;
+    background-image: 
+      radial-gradient(circle at 12% 5%, rgba(38, 198, 218, 0.1), transparent 28rem),
+      radial-gradient(circle at 88% 90%, rgba(8, 145, 178, 0.08), transparent 28rem);
+  }
+
+  body.dark, .dark body {
+    @apply bg-navy-900 text-slate-100;
+    background-image: 
+      radial-gradient(circle at 12% 5%, rgba(38, 198, 218, 0.08), transparent 32rem),
+      radial-gradient(circle at 88% 90%, rgba(8, 145, 178, 0.06), transparent 32rem);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism panels */
+  .glass {
+    @apply rounded-2xl border border-aqua-200/60 bg-white/75 shadow-lg shadow-aqua-100/30 backdrop-blur-md transition-all duration-200;
+  }
+  
+  .dark .glass {
+    @apply border-navy-800 bg-navy-800/80 shadow-none backdrop-blur-md;
+  }
+
+  /* Interactive inputs */
+  .input {
+    @apply w-full rounded-xl border border-aqua-200 bg-white px-4 py-3 text-slate-800 placeholder-slate-400 outline-none transition-all duration-200 focus:border-aqua-500 focus:ring-4 focus:ring-aqua-100;
+  }
+
+  .dark .input {
+    @apply border-navy-700 bg-navy-900 text-slate-100 placeholder-slate-500 focus:border-aqua-500/80 focus:ring-aqua-900/30;
+  }
+
+  /* Custom buttons matching Aqua theme specification */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 hover:scale-105 active:scale-95;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-aqua-500 to-aqua-700 text-white shadow-md shadow-aqua-500/20 hover:from-aqua-600 hover:to-aqua-800;
+  }
+  
+  .dark .btn-primary {
+    @apply btn bg-gradient-to-r from-aqua-500 to-aqua-600 text-white shadow-none hover:from-aqua-400 hover:to-aqua-500;
+  }
+
+  .btn-soft {
+    @apply btn bg-aqua-100 text-aqua-800 hover:bg-aqua-200 dark:bg-navy-800 dark:text-aqua-300 dark:hover:bg-navy-700;
+  }
+}
+
+/* Water grid lines pattern */
+.water-grid {
+  background-image: 
+    linear-gradient(rgba(8, 145, 178, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 145, 178, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .water-grid {
+  background-image: 
+    linear-gradient(rgba(38, 198, 218, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 198, 218, 0.02) 1px, transparent 1px);
+}
+
+/* Looping SVG wave helper styles */
+@keyframes waveMotion {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.wave-loop {
+  animation: waveMotion 15s linear infinite;
+  transform: translate3d(0, 0, 0);
+}
